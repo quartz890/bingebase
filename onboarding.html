@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BingeBase - Setup Your Preferences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #13131a;
+            --bg-tertiary: #1a1a24;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #6366f1;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-tertiary: #71717a;
+            --border-color: #27272a;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5%, -5%); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .onboarding-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            backdrop-filter: blur(20px);
+            animation: fadeInUp 0.6s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 48px;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-step.active {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .progress-step.active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .step-number {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-description {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .genres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .genre-card {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .genre-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .genre-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        .genre-card.selected {
+            border-color: var(--accent-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .genre-card.selected::before {
+            opacity: 0.1;
+        }
+
+        .genre-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .genre-name {
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .genre-card.selected .genre-name {
+            color: var(--accent-primary);
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .genre-card.selected .checkmark {
+            display: flex;
+        }
+
+        .checkmark svg {
+            width: 14px;
+            height: 14px;
+            color: white;
+        }
+
+        .content-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .type-card {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        .type-card.selected {
+            border-color: var(--accent-primary);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+        }
+
+        .type-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .type-icon svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+
+        .type-card h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .type-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn.loading .btn-text {
+            display: none;
+        }
+
+        .btn.loading .loader {
+            display: block;
+        }
+
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--success);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            color: var(--success);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .toast-message {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .selection-count {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .selection-count span {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .onboarding-card {
+                padding: 32px 24px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .genres-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .content-types {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .toast {
+                right: 16px;
+                left: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="onboarding-card">
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1"></div>
+                <div class="progress-step" data-step="2"></div>
+                <div class="progress-step" data-step="3"></div>
+            </div>
+
+            <!-- Step 1: Favorite Genres -->
+            <div class="step active" id="step-1">
+                <div class="step-header">
+                    <div class="step-number">Step 1 of 3</div>
+                    <h2>What genres do you love?</h2>
+                    <p class="step-description">Select at least 3 genres to get personalized recommendations</p>
+                </div>
+
+                <div class="genres-grid" id="genres-grid">
+                    <div class="genre-card" data-genre="Action">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-burst"></i></div>
+                        <div class="genre-name">Action</div>
+                    </div>
+                    <div class="genre-card" data-genre="Comedy">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-face-laugh"></i></div>
+                        <div class="genre-name">Comedy</div>
+                    </div>
+                    <div class="genre-card" data-genre="Drama">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-masks-theater"></i></div>
+                        <div class="genre-name">Drama</div>
+                    </div>
+                    <div class="genre-card" data-genre="Horror">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-masks-theater"></i></div>
+                        <div class="genre-name">Horror</div>
+                    </div>
+                    <div class="genre-card" data-genre="Sci-Fi">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <div class="genre-name">Sci-Fi</div>
+                    </div>
+                    <div class="genre-card" data-genre="Romance">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="genre-name">Romance</div>
+                    </div>
+                    <div class="genre-card" data-genre="Thriller">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-skull"></i> </div>
+                        <div class="genre-name">Thriller</div>
+                    </div>
+                    <div class="genre-card" data-genre="Fantasy">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="genre-name">Fantasy</div>
+                    </div>
+                    <div class="genre-card" data-genre="Animation">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-palette"></i></div>
+                        <div class="genre-name">Animation</div>
+                    </div>
+                    <div class="genre-card" data-genre="Documentary">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-clapperboard"></i></div>
+                        <div class="genre-name">Documentary</div>
+                    </div>
+                    <div class="genre-card" data-genre="Crime">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-user-secret"></i></div>
+                        <div class="genre-name">Crime</div>
+                    </div>
+                    <div class="genre-card" data-genre="Mystery">
+                        <div class="checkmark">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="genre-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <div class="genre-name">Mystery</div>
+                    </div>
+                </div>
+
+                <div class="selection-count">
+                    <span id="genre-count">0</span> genres selected (minimum 3)
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-primary" id="next-1" disabled>
+                        <span class="btn-text">Continue</span>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Content Types -->
+            <div class="step" id="step-2">
+                <div class="step-header">
+                    <div class="step-number">Step 2 of 3</div>
+                    <h2>What do you watch?</h2>
+                    <p class="step-description">Select all that apply to get the best recommendations</p>
+                </div>
+
+                <div class="content-types">
+                    <div class="type-card" data-type="movies">
+                        <div class="type-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+                            </svg>
+                        </div>
+                        <h3>Movies</h3>
+                        <p>Feature films and cinema</p>
+                    </div>
+                    <div class="type-card" data-type="tv">
+                        <div class="type-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3>TV Shows</h3>
+                        <p>Series and episodes</p>
+                    </div>
+                    <div class="type-card" data-type="anime">
+                        <div class="type-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3>Anime</h3>
+                        <p>Japanese animation</p>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" id="back-2">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
+                        </svg>
+                        <span class="btn-text">Back</span>
+                    </button>
+                    <button class="btn btn-primary" id="next-2" disabled>
+                        <span class="btn-text">Continue</span>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Completion -->
+            <div class="step" id="step-3">
+                <div class="step-header">
+                    <div class="step-number">Step 3 of 3</div>
+                    <h2>All set! 🎉</h2>
+                    <p class="step-description">We'll use your preferences to personalize your experience. You can always change these later in settings.</p>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" id="back-3">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
+                        </svg>
+                        <span class="btn-text">Back</span>
+                    </button>
+                    <button class="btn btn-primary" id="finish">
+                        <span class="btn-text">Start Watching</span>
+                        <div class="loader"></div>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <svg class="toast-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <div class="toast-content">
+            <div class="toast-title" id="toast-title">Success</div>
+            <div class="toast-message" id="toast-message">Preferences saved</div>
+        </div>
+    </div>
+
+    <script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+import { getFirestore, doc, updateDoc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCBWiQrG6X_ni6Ph9ZghTJ-shk0M6aN6t0",
+            authDomain: "streamline-5a1cd.firebaseapp.com",
+            projectId: "streamline-5a1cd",
+            storageBucket: "streamline-5a1cd.firebasestorage.app",
+            messagingSenderId: "84990928818",
+            appId: "1:84990928818:web:37215e2603e606709026ab"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentStep = 1;
+        let selectedGenres = [];
+        let selectedTypes = [];
+        let currentUser = null;
+
+        // Check auth
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'auth.html';
+            } else {
+                currentUser = user;
+            }
+        });
+
+        // Toast notification
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Genre selection
+        document.querySelectorAll('.genre-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const genre = card.dataset.genre;
+                if (card.classList.contains('selected')) {
+                    card.classList.remove('selected');
+                    selectedGenres = selectedGenres.filter(g => g !== genre);
+                } else {
+                    card.classList.add('selected');
+                    selectedGenres.push(genre);
+                }
+                updateGenreCount();
+            });
+        });
+
+        function updateGenreCount() {
+            document.getElementById('genre-count').textContent = selectedGenres.length;
+            document.getElementById('next-1').disabled = selectedGenres.length < 3;
+        }
+
+        // Content type selection
+        document.querySelectorAll('.type-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const type = card.dataset.type;
+                if (card.classList.contains('selected')) {
+                    card.classList.remove('selected');
+                    selectedTypes = selectedTypes.filter(t => t !== type);
+                } else {
+                    card.classList.add('selected');
+                    selectedTypes.push(type);
+                }
+                document.getElementById('next-2').disabled = selectedTypes.length === 0;
+            });
+        });
+
+        // Step navigation
+        function goToStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+            
+            document.querySelectorAll('.progress-step').forEach((ps, index) => {
+                if (index < step) {
+                    ps.classList.add('active');
+                } else {
+                    ps.classList.remove('active');
+                }
+            });
+            
+            currentStep = step;
+        }
+
+        document.getElementById('next-1').addEventListener('click', () => {
+            goToStep(2);
+        });
+
+        document.getElementById('back-2').addEventListener('click', () => {
+            goToStep(1);
+        });
+
+        document.getElementById('next-2').addEventListener('click', () => {
+            goToStep(3);
+        });
+
+        document.getElementById('back-3').addEventListener('click', () => {
+            goToStep(2);
+        });
+
+        // Finish onboarding
+// Finish onboarding - FIXED VERSION
+document.getElementById('finish').addEventListener('click', async () => {
+    const btn = document.getElementById('finish');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    try {
+        // First, let's check if the user document exists
+        const userDocRef = doc(db, 'users', currentUser.uid);
+        const userDocSnap = await getDoc(userDocRef);
+        
+        if (userDocSnap.exists()) {
+            // Document exists, update it
+            await updateDoc(userDocRef, {
+                favoriteGenres: selectedGenres,
+                contentTypes: selectedTypes,
+                hasCompletedOnboarding: true,
+                onboardingCompletedAt: new Date().toISOString()
+            });
+        } else {
+            // Document doesn't exist, create it with setDoc
+            await setDoc(userDocRef, {
+                username: currentUser.email.split('@')[0], // Default username from email
+                email: currentUser.email,
+                createdAt: new Date().toISOString(),
+                hasCompletedOnboarding: true,
+                profilePicture: 0,
+                favoriteGenres: selectedGenres,
+                contentTypes: selectedTypes,
+                onboardingCompletedAt: new Date().toISOString(),
+                stats: {
+                    moviesWatched: 0,
+                    watchlistCount: 0,
+                    hoursWatched: 0
+                }
+            });
+        }
+
+        showToast('Success!', 'Your preferences have been saved');
+        
+        setTimeout(() => {
+            window.location.href = 'dashboard.html';
+        }, 1500);
+    } catch (error) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        showToast('Error', 'Failed to save preferences. Please try again.');
+        console.error('Onboarding error:', error);
+    }
+});
+    </script>
+</body>
+</html>
